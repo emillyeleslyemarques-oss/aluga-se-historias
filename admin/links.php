@@ -4,6 +4,7 @@ $linksCSS = [[
         "integrity" => "sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX",
         "crossorigin" => "anonymous"
     ],
+    "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css",
     "/../assets/css/style.css"
 ];
 
