@@ -12,13 +12,5 @@ $linksJS = [[
         "integrity" => "sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu", 
         "crossorigin" => "anonymous"
     ],
-    [
-        "src" => "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js",
-        "type" => "module"
-    ],
-    [
-        "src" => "https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js",
-        "nomodule" => ""
-    ],
     "/../assets/js/script.js"
 ];
