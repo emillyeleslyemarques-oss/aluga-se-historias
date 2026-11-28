@@ -17,7 +17,24 @@ for (let itemElemento of listaElementos) {
         itemElemento.setAttribute('class', 'nav-item');
         subElemento.classList.add('active');
         subElemento.classList.remove('text-secondary');
+
     });
 }
 
-listaElementos[0].click();
+switch (window.location.search.replace('?', '')) {
+    case 'usuarios':
+        listaElementos[1].click();
+        break;
+    case 'livros':
+        listaElementos[2].click();
+        break;
+    case 'generos':
+        listaElementos[3].click();
+        break;
+    case 'locacoes':
+        listaElementos[4].click();
+        break;
+    default: 
+        listaElementos[0].click();
+        break;
+}

@@ -6,31 +6,31 @@
     <hr>
     <ul class="nav nav-pills flex-column mb-auto gap-2">
       <li>
-        <a href="#" class="nav-link">
+        <a href="/admin/index.php?inicio" class="nav-link text-secondary">
           <i class="bi bi-house-fill fs-5"></i>
           <span class="ms-2 fs-6">Início</span>
         </a>
       </li>
       <li>
-        <a href="#" class="nav-link text-secondary">
+        <a href="/admin/index.php?usuarios" class="nav-link text-secondary">
           <i class="bi bi-people-fill fs-5"></i>
           <span class="ms-2 fs-6">Usuários</span>
         </a>
       </li>
       <li>
-        <a href="#" class="nav-link text-secondary">
+        <a href="/admin/index.php?livros" class="nav-link text-secondary">
           <i class="bi bi-book fs-5"></i>
           <span class="ms-2 fs-6">Livros</span>
         </a>
       </li>
       <li>
-        <a href="#" class="nav-link text-secondary">
+        <a href="/admin/index.php?generos" class="nav-link text-secondary">
           <i class="bi bi-list fs-5"></i>
           <span class="ms-2 fs-6">Gêneros</span>
         </a>
       </li>
       <li>
-        <a href="#" class="nav-link text-secondary">
+        <a href="/admin/index.php?locacoes" class="nav-link text-secondary">
           <i class="bi bi-list fs-5"></i>
           <span class="ms-2 fs-6">Locações</span>
         </a>
