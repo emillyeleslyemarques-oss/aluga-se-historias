@@ -5,6 +5,20 @@
 
     $tituloPagina = "Dashboard";
     $linkIcone = "../assets/img/icone-dashboard.svg";
+    $areaInput = filter_input(INPUT_GET, 'area', FILTER_SANITIZE_URL);
+
+    switch ($areaInput) {
+        case 'usuarios':
+            break;
+        case 'livros':
+            break;
+        case 'generos':
+            break;
+        case 'locacoes':
+            break;
+        default: 
+            break;
+    }
 
     include_once __DIR__ . "/../includes/cabeca.php"
 ?>

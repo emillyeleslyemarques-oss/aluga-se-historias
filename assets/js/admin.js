@@ -17,11 +17,10 @@ for (let itemElemento of listaElementos) {
         itemElemento.setAttribute('class', 'nav-item');
         subElemento.classList.add('active');
         subElemento.classList.remove('text-secondary');
-
     });
 }
 
-switch (window.location.search.replace('?', '')) {
+switch (window.location.search.replace('?area=', '')) {
     case 'usuarios':
         listaElementos[1].click();
         break;
