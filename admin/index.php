@@ -11,8 +11,6 @@
 <body class="h-100" style="background-color: #0000001a;">
     <?php include_once __DIR__ . "/includes/sidebar.php" ?>
 
-    <?php
-        include_once __DIR__ . "/../includes/scripts.php";
-    ?>
+    <?php include_once __DIR__ . "/../includes/scripts.php"; ?>
 </body>
 </html>
