@@ -9,8 +9,12 @@
         $tamanhoArray = count($array);
         $atributos = "";
 
-        for($indice=0; $indice < $tamanhoArray; $indice++) { 
-            $atributos .= $chaves[$indice] . '="' . htmlspecialchars($valores[$indice], ENT_QUOTES, "UTF-8") .'" ';
+        for($indice=0; $indice < $tamanhoArray; $indice++) {
+            $atributo = $chaves[$indice] . '="' . htmlspecialchars($valores[$indice], ENT_QUOTES, "UTF-8") .'" ';
+            if ($valores[$indice] === "") {
+                str_replace('=""', "", $atributo);
+            }
+            $atributos .= $atributo;
         }
         
         return trim($atributos);
