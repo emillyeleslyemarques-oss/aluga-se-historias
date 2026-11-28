@@ -5,6 +5,8 @@
 
     $tituloPagina = "Dashboard";
     $linkIcone = "../assets/img/icone-dashboard.svg";
+    
+    $areaInclude = null;
     $areaInput = filter_input(INPUT_GET, 'area', FILTER_SANITIZE_URL);
 
     switch ($areaInput) {
@@ -17,13 +19,18 @@
         case 'locacoes':
             break;
         default: 
+            $areaInclude = "../admin/includes/inicio.php";
             break;
     }
 
     include_once __DIR__ . "/../includes/cabeca.php"
 ?>
-<body class="h-100 d-flex flex-row justify-content-start" style="background-color: #0000001a;">
+<body class="admin-layout h-100 d-flex flex-row justify-content-start" style="background-color: #0000001a;">
     <?php include_once __DIR__ . "/includes/sidebar.php" ?>
+    
+    <main id="conteudo" class="admin-content container p-3 bg-transparent">
+
+    </main>
 
     <?php include_once __DIR__ . "/../includes/scripts.php"; ?>
 </body>

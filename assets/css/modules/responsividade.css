@@ -1,7 +1,31 @@
 
 /* TABLETS */
 
+/* ADMIN */
+
+.admin-layout {
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    flex: 0 0 260px;
+    min-height: 100vh;
+}
+
+.admin-content {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    min-height: 50vh;
+    margin: 0;
+}
+
 @media (max-width: 900px) {
+
+    .admin-sidebar {
+        flex-basis: 230px;
+    }
 
     .cabecalho {
         padding: 20px 5%;
@@ -23,6 +47,38 @@
 /* CELULARES */
 
 @media (max-width: 700px) {
+
+    .admin-layout {
+        flex-direction: column !important;
+        height: auto !important;
+    }
+
+    .admin-sidebar {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 0;
+    }
+
+    .admin-sidebar .nav {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+    }
+
+    .admin-sidebar .nav li {
+        flex: 1 1 120px;
+    }
+
+    .admin-sidebar .nav-link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .admin-content {
+        width: 100%;
+        min-height: 50vh;
+        padding: 1rem;
+    }
 
     .filtros {
         grid-template-columns: 1fr;

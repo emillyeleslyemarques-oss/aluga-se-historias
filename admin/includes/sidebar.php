@@ -1,5 +1,5 @@
-<article class="d-flex flex-column flex-shrink-0 p-3 bg-light w-25 h-100" id="sidebar">
-    <a href="/index.php" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
+<article class="admin-sidebar d-flex flex-column flex-shrink-0 p-3 bg-light" id="sidebar">
+    <a href="/admin/index.php" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
       <i class="bi bi-grid-1x2-fill fs-3 text-primary"></i>
       <span class="fs-3 fw-bold ms-2 text-secondary">Dashboard</span>
     </a>
