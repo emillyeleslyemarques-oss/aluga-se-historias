@@ -8,7 +8,7 @@
 
     include_once __DIR__ . "/../includes/cabeca.php"
 ?>
-<body class="h-100" style="background-color: #0000001a;">
+<body class="h-100 d-flex flex-row justify-content-start" style="background-color: #0000001a;">
     <?php include_once __DIR__ . "/includes/sidebar.php" ?>
 
     <?php include_once __DIR__ . "/../includes/scripts.php"; ?>
