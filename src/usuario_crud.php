@@ -28,6 +28,12 @@ function buscarUsuarioPorEmail(PDO $conexao, string $email): ?array {
     return $consulta->fetch(PDO::FETCH_ASSOC) ?: null;
 }
 
+function buscarUsuarios(PDO $conexao): array {
+    $query = "SELECT * FROM usuarios ORDER BY nomeCompleto";
+    $consulta = $conexao->query($query);
+    return $consulta->fetchAll();
+}
+
 
 // Função para atualizar uma conta
 function atualizarConta(PDO $conexao, int $id, string $nome, string $email, string $senha, string $dataDeNascimento): void {
