@@ -37,3 +37,10 @@ switch (window.location.search.replace('?area=', '')) {
         listaElementos[0].click();
         break;
 }
+
+function deletarConteudoMain() {
+    for(let elemento of document.querySelector('main').children) {
+        console.log(elemento)
+        setTimeout(function (){elemento.remove()}, 250);
+    }
+}

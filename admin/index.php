@@ -10,6 +10,7 @@
     
     $areaInclude = null;
     $areaInput = filter_input(INPUT_GET, 'area', FILTER_SANITIZE_URL);
+    $metodoInput = filter_input(INPUT_GET, 'metodo', FILTER_SANITIZE_URL);
 
     switch ($areaInput) {
         case 'usuarios':
@@ -17,6 +18,7 @@
             $colunasTabela = ["Operações", "Nome", "Email", "Tipo de Usuário"];
             $colunas = ['_operacoes', 'nomeCompleto', 'email', 'tipoUsuario'];
             $linhas = buscarUsuarios($conexao);
+
             $areaInclude = "../admin/includes/visualizar.php";
             break;
         case 'livros':
