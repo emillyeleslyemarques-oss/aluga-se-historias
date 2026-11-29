@@ -2,9 +2,12 @@
 $nomeArea = $nomeArea ?? null;
 $area = $area ?? "";
 
-$colunasTabela = $colunasTabela ?? [];
-$colunas = $colunas ?? [];
-$linhas = $linhas ?? [];
+$configVisualizar = [
+    "colunasTabela" => [],
+    "colunas" => [],
+    "linhas" => []
+];
+
 ?>
 
 <div class="table-responsive p-3 rounded bg-light shadow-sm">
@@ -13,15 +16,15 @@ $linhas = $linhas ?? [];
     <table class="table table-borderless table-light table-hover table-striped">
         <thead>
             <tr>
-                <?php foreach ($colunasTabela as $colunaTabela): ?>
+                <?php foreach ($configVisualizar["colunasTabela"] as $colunaTabela): ?>
                     <th class="text-secondary"><?= htmlspecialchars($colunaTabela, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></th>
                 <?php endforeach; ?>
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($linhas as $linha): ?>
+            <?php foreach ($configVisualizar["linhas"] as $linha): ?>
                 <tr>
-                    <?php foreach ($colunas as $coluna): ?>
+                    <?php foreach ($configVisualizar['colunas'] as $coluna): ?>
                         <?php if ($coluna === "_operacoes"): ?>
                             <td>
                                 <a class="btn btn-primary" href=""><i class="bi bi-pencil"></i> Editar</a>
@@ -45,6 +48,6 @@ $linhas = $linhas ?? [];
     <?php if (isset($nomeArea)): ?>
         <p class="m-0 fs-6 fw-bolder text-secondary">
             <?= $nomeArea ?> 
-            <span class="rounded ms-1 px-2 py-1 fs-6 fw-light badge bg-primary text-white"><?= count($linhas) ?></span></p>
+            <span class="rounded ms-1 px-2 py-1 fs-6 fw-light badge bg-primary text-white"><?= count($configVisualizar["linhas"]) ?></span></p>
     <?php endif; ?>
 </div>
