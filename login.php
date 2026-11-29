@@ -13,7 +13,6 @@
         <section class="login-card">
 
             <h1>Aluga-se Histórias</h1>
-            <p class="login-subtitulo">Entre na sua conta e continue sua leitura.</p>
 
             <form action="processamentos/autenticar.php" method="POST">
 
@@ -23,7 +22,7 @@
                         placeholder="Digite seu e-mail" required>
                 </div>
 
-                <div class="campo-login">
+                <div class="campo-login" style="margin-block-end: 30px;">
                     <label for="senha">Senha</label>
                     <input type="password" id="senha" name="senha"
                         placeholder="Digite sua senha" required>

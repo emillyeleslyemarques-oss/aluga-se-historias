@@ -1,17 +1,18 @@
 <?php
 
 // Função para cadastrar um usuário
-function cadastrarUsuario(PDO $conexao, string $nome, string $email, string $senha, string $dataDeNascimento): void {
+function cadastrarUsuario(PDO $conexao, string $nome, string $email, string $senha, string $dataDeNascimento, string $tipoUsuario, string $sexo): void {
 
-    $query = "INSERT INTO usuarios (nomeCompleto, email, senha, dataDeNascimento, tipoUsuario)
-    VALUES (:nome, :email, :senha, :dataDeNascimento, :tipoUsuario)";
+    $query = "INSERT INTO usuarios (nomeCompleto, email, senha, dataDeNascimento, tipoUsuario, sexo)
+    VALUES (:nome, :email, :senha, :dataDeNascimento, :tipoUsuario, :sexo)";
 
     $consulta = $conexao->prepare($query);
     $consulta->bindValue(':nome', $nome);
     $consulta->bindValue(':email', $email);
     $consulta->bindValue(':senha', $senha);
     $consulta->bindValue(':dataDeNascimento', $dataDeNascimento);
-    $consulta->bindValue(':tipoUsuario', 'cliente');
+    $consulta->bindValue(':tipoUsuario', $tipoUsuario);
+    $consulta->bindValue(':sexo', $sexo);
     $consulta->execute();
 }
 

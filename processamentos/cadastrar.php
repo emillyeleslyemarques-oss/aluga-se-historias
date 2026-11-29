@@ -12,9 +12,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $senha = $_POST["senha"];
     $confirmar_senha = $_POST["confirmar_senha"];
     $dataDeNascimento = $_POST["dataDeNascimento"];
+    $sexo = $_POST['sexo'];
 
     // Verificar se os campos estão vazios
-    if (empty($nome) || empty($email) || empty($senha) || empty($confirmar_senha) || empty($dataDeNascimento)) {
+    if (empty($nome) || empty($email) || empty($senha) || empty($confirmar_senha) || empty($dataDeNascimento) || empty($sexo)) {
 
         header("location:../cadastro.php");
         exit;
@@ -50,7 +51,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $senha_criptografada = password_hash($senha, PASSWORD_DEFAULT);
 
         // Chamar a função para cadastrar o usuário
-        cadastrarUsuario($conexao, $nome, $email, $senha_criptografada, $dataDeNascimento);
+        cadastrarUsuario($conexao, $nome, $email, $senha_criptografada, $dataDeNascimento, 'cliente', $sexo);
 
         // Redirecionar para a página de login após o cadastro
         header("location:../login.php");

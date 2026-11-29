@@ -40,17 +40,6 @@
 .filtros select,
 .filtros button,
 .formulario input:not([type="checkbox"]),
-.formulario select {
-    width: 100%;
-    min-height: 46px;
-    border: 1px solid #DCD5CB;
-    border-radius: 8px;
-    padding: 0 13px;
-    background: #FFFEFC;
-    color: var(--marrom);
-    font: inherit;
-    font-size: 14px;
-}
 
 .filtros input:focus,
 .filtros select:focus,
@@ -184,20 +173,14 @@ main.login-container {
     margin-bottom: 10px;
 }
 
-.login-subtitulo {
-    text-align: center;
-    color: #777;
-    margin-bottom: 30px;
-}
-
 .login-card form {
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
 .campo-login {
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
 }
 
 .campo-login label {
@@ -216,7 +199,20 @@ main.login-container {
     outline: none;
 }
 
-.campo-login input:focus {
+.campo-login select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    margin-block-end: 14px;
+}
+
+
+.campo-login input:focus,
+.campo-login select:focus {
     border-color: #a24c68;
 }
 

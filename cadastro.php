@@ -13,7 +13,6 @@
         <section class="login-card">
 
             <h1>Aluga-se Histórias</h1>
-            <p class="login-subtitulo">Crie sua conta para começar a ler!</p>
 
             <form action="processamentos/cadastrar.php" method="POST">
 
@@ -48,6 +47,14 @@
                         id="dataDeNascimento"
                         name="dataDeNascimento"
                         required>
+                </div>
+                
+                <div class="campo-login">
+                    <label for="sexo">Sexo</label>
+                    <select name="sexo" id="sexo">
+                        <option value="masculino">Masculino</option>
+                        <option value="feminino">Feminino</option>
+                    </select>
                 </div>
 
                 <button type="submit" class="botao-login">
