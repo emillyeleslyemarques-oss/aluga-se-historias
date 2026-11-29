@@ -6,25 +6,49 @@
     require_once __DIR__ . "/links.php";
 
     $tituloPagina = "Dashboard";
-    $linkIcone = "../assets/img/icone-dashboard.svg";
+    $linkIcone =  "../assets/img/icone-dashboard.svg";
     
     $componente = null;
     $area = filter_input(INPUT_GET, 'area', FILTER_SANITIZE_URL) ?? "";
     $metodo = filter_input(INPUT_GET, 'metodo', FILTER_SANITIZE_URL) ?? "";
 
     switch ($area) {
-        case 'usuarios':
+        case "usuarios":
+            $nomeArea = "Usuários";
+            switch ($metodo) {
+                case 'inserir':
+                    $configInserir['camposBD'] = ['nomeCompleto', 'email', 'senha', 'dataDeNascimento', 'tipoUsuario', 'sexo', 'telefone'];
+                    $configInserir['camposFormulario'] = ['Nome Completo:', 'E-mail:', 'Senha:', 'Data de Nascimento:', 'Tipo de Usuário:', 'Sexo:', 'Telefone (opcional):'];
+                    $configInserir['camposTipo'] = ['text', 'email', 'password', 'date', 'select', 'select', 'tel'];
+                    $configInserir['valoresSelecao'] = [['admin', 'editor', 'cliente'], ['masculino', 'feminino']];
+                    $configInserir['camposDescricao'] = ['Digite o nome completo', 'Digite o e-mail', 'Digite a senha', '', 'Selecione o nível de acesso', 'Selecione o sexo do usuário', 'Digite o telefone'];
+                    $componente = '/includes/inserir.php';
+                    break;
+                case 'editor':
+                    break;
+                case 'deletar':
+                    break;
+                default:
+                    $configVisualizar['colunasTabela'] = ['Operações', 'Nome','E-mail', 'Tipo'];
+                    $configVisualizar['colunas'] = ['_operacoes', 'nomeCompleto', "email", "tipoUsuario"];
+                    $configVisualizar['linhas'] = buscarUsuarios($conexao);
+
+                    $componente = '/includes/visualizar.php';
+                    break;
+            }
             break;
-        case 'livros':
+        case "livros":
             break;
-        case 'generos':
+        case "generos":
             break;
-        case 'locacoes':
+        case "locacoes":
             break;
-        default: 
-            $areaInclude = "../admin/includes/inicio.php";
+        default:
+            $componente = '/includes/inicio.php'; 
             break;
     }
+
+
 
     include_once __DIR__ . "/../includes/cabeca.php"
 ?>
@@ -32,7 +56,7 @@
     <?php include_once __DIR__ . "/includes/sidebar.php" ?>
     
     <main id="conteudo" class="admin-content container d-flex flex-column gap-3 px-4 py-4 bg-transparent">
-        <?php if (isset($componente)) include $componente; else echo '' ?>
+        <?php if (isset($componente)) include __DIR__ . $componente; else echo '' ?>
     </main>
 
     <?php include_once __DIR__ . "/../includes/scripts.php"; ?>
