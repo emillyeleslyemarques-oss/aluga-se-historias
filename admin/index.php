@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-br" class="h-100">
 <?php
+    require_once __DIR__ . "/../src/usuario_crud.php";
+    require_once __DIR__ . "/../conexao.php";
     require_once __DIR__ . "/links.php";
 
     $tituloPagina = "Dashboard";
@@ -11,6 +13,10 @@
 
     switch ($areaInput) {
         case 'usuarios':
+            $colunasTabela = ["Operações", "Nome", "Email", "Tipo de Usuário"];
+            $colunas = ['_operacoes', 'nomeCompleto', 'email', 'tipoUsuario'];
+            $linhas = buscarUsuarios($conexao);
+            $areaInclude = "../admin/includes/visualizar.php";
             break;
         case 'livros':
             break;
@@ -28,7 +34,7 @@
 <body class="admin-layout h-100 d-flex flex-row justify-content-start" style="background-color: #0000001a;">
     <?php include_once __DIR__ . "/includes/sidebar.php" ?>
     
-    <main id="conteudo" class="admin-content container p-2 bg-transparent">
+    <main id="conteudo" class="admin-content container px-4 py-4 bg-transparent">
         <?php include $areaInclude; ?>
     </main>
 

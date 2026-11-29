@@ -1,4 +1,4 @@
-<div class="w-100 hm-25 bg-light px-3 py-3 rounded shadow-sm">
+<div class="w-100 hm-25 bg-light p-3 rounded shadow-sm">
     <h1 class="mt-3 fs-1 fw-bolder text-secondary">Olá, Nome do usuário!</h1>
     <p class="badge bg-primary m-0 fw-bolder">Administrador</p>
     <hr>
