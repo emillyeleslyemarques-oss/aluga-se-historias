@@ -13,6 +13,7 @@
 
     switch ($areaInput) {
         case 'usuarios':
+            $nomeArea = "Usuários";
             $colunasTabela = ["Operações", "Nome", "Email", "Tipo de Usuário"];
             $colunas = ['_operacoes', 'nomeCompleto', 'email', 'tipoUsuario'];
             $linhas = buscarUsuarios($conexao);
@@ -34,7 +35,7 @@
 <body class="admin-layout h-100 d-flex flex-row justify-content-start" style="background-color: #0000001a;">
     <?php include_once __DIR__ . "/includes/sidebar.php" ?>
     
-    <main id="conteudo" class="admin-content container px-4 py-4 bg-transparent">
+    <main id="conteudo" class="admin-content container d-flex flex-column gap-3 px-4 py-4 bg-transparent">
         <?php include $areaInclude; ?>
     </main>
 
