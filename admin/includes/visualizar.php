@@ -6,6 +6,8 @@ $linhas = $linhas ?? [];
 ?>
 
 <div class="table-responsive p-3 rounded bg-light shadow-sm">
+    <h2 class="mt-1 fs-2 fw-bolder text-secondary">Tabela de <?= $nomeArea ?></h2>
+    <hr>
     <table class="table table-borderless table-light table-hover table-striped">
         <thead>
             <tr>
@@ -41,6 +43,6 @@ $linhas = $linhas ?? [];
     <?php if (isset($nomeArea)): ?>
         <p class="m-0 fs-6 fw-bolder text-secondary">
             <?= $nomeArea ?> 
-            <span class="px-2 py-1 fs-6 fw-light badge bg-primary text-white"><?= count($linhas) ?></span></p>
+            <span class="rounded ms-1 px-2 py-1 fs-6 fw-light badge bg-primary text-white"><?= count($linhas) ?></span></p>
     <?php endif; ?>
 </div>
