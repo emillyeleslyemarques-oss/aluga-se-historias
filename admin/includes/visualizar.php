@@ -1,5 +1,7 @@
 <?php
 $nomeArea = $nomeArea ?? null;
+$area = $area ?? "";
+
 $colunasTabela = $colunasTabela ?? [];
 $colunas = $colunas ?? [];
 $linhas = $linhas ?? [];
@@ -36,7 +38,7 @@ $linhas = $linhas ?? [];
 </div>
 
 <div class="w-100 d-flex justify-content-between align-items-center bg-light px-3 py-2 rounded shadow-sm">
-    <a href="/admin/index.php?area=usuarios&metodo=inserir" class="btn btn-outline-secondary fs-6">
+    <a href="/admin/index.php?area=<?= $area ?>&metodo=inserir" class="btn btn-outline-secondary fs-6">
         <i class="bi bi-plus"></i>
         Inserir novo registro
     </a>

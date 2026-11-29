@@ -8,18 +8,12 @@
     $tituloPagina = "Dashboard";
     $linkIcone = "../assets/img/icone-dashboard.svg";
     
-    $areaInclude = null;
-    $areaInput = filter_input(INPUT_GET, 'area', FILTER_SANITIZE_URL);
-    $metodoInput = filter_input(INPUT_GET, 'metodo', FILTER_SANITIZE_URL);
+    $componente = null;
+    $area = filter_input(INPUT_GET, 'area', FILTER_SANITIZE_URL) ?? "";
+    $metodo = filter_input(INPUT_GET, 'metodo', FILTER_SANITIZE_URL) ?? "";
 
-    switch ($areaInput) {
+    switch ($area) {
         case 'usuarios':
-            $nomeArea = "Usuários";
-            $colunasTabela = ["Operações", "Nome", "Email", "Tipo de Usuário"];
-            $colunas = ['_operacoes', 'nomeCompleto', 'email', 'tipoUsuario'];
-            $linhas = buscarUsuarios($conexao);
-
-            $areaInclude = "../admin/includes/visualizar.php";
             break;
         case 'livros':
             break;
@@ -38,7 +32,7 @@
     <?php include_once __DIR__ . "/includes/sidebar.php" ?>
     
     <main id="conteudo" class="admin-content container d-flex flex-column gap-3 px-4 py-4 bg-transparent">
-        <?php include $areaInclude; ?>
+        <?php if (isset($componente)) include $componente; else echo '' ?>
     </main>
 
     <?php include_once __DIR__ . "/../includes/scripts.php"; ?>
