@@ -2,7 +2,7 @@
 $nomeArea = $nomeArea ?? null;
 $area = $area ?? "";
 
-$configVisualizar = [
+$configVisualizar = $configVisualizar ?? [
     "colunasTabela" => [],
     "colunas" => [],
     "linhas" => []
@@ -27,8 +27,8 @@ $configVisualizar = [
                     <?php foreach ($configVisualizar['colunas'] as $coluna): ?>
                         <?php if ($coluna === "_operacoes"): ?>
                             <td>
-                                <a class="btn btn-primary" href=""><i class="bi bi-pencil"></i> Editar</a>
-                                <a class="btn btn-outline-secondary" href=""><i class="bi bi-trash"></i> Deletar</a>
+                                <a class="btn btn-primary" href="/admin/index.php?area=<?= $area ?>&metodo=editar&id=<?= $linha['id'] ?>"><i class="bi bi-pencil"></i> Editar</a>
+                                <a class="btn btn-outline-secondary" href="/admin/index.php?area=<?= $area ?>&metodo=deletar&id=<?= $linha['id'] ?>"><i class="bi bi-trash"></i> Deletar</a>
                             </td>
                             <?php continue; ?>
                         <?php endif; ?>

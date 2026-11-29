@@ -20,7 +20,11 @@ for (let itemElemento of listaElementos) {
     });
 }
 
-switch (window.location.search.replace('?area=', '')) {
+let local = window.location.search;
+local = local.split('&')[0];
+local = local.replace('?area=', '');
+
+switch (local) {
     case 'usuarios':
         listaElementos[1].click();
         break;
@@ -41,6 +45,6 @@ switch (window.location.search.replace('?area=', '')) {
 function deletarConteudoMain() {
     for(let elemento of document.querySelector('main').children) {
         console.log(elemento)
-        setTimeout(function (){elemento.remove()}, 250);
+        setTimeout(function (){elemento.remove()}, 500);
     }
 }
