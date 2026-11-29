@@ -43,6 +43,7 @@
         <strong class="ms-2 fw-normal">Thiago Cauã</strong>
       </a>
       <ul class="dropdown-menu text-small shadow" aria-labelledby="dropdownUser">
+        <li><a class="dropdown-item" href="/index.php">Voltar ao começo</a></li>
         <li><a class="dropdown-item" href="#">Sair</a></li>
       </ul>
     </div>
