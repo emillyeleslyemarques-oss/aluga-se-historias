@@ -75,7 +75,7 @@
                 case 'inserir':
                     $configInserir['camposBD'] = ['titulo', 'autoria', 'editora', 'caminhoImagem', 'genero_id', 'descricao', 'anoPublicacao', 'quantPaginas', 'faixaEtaria', 'caminhoPdf'];
                     $configInserir['camposFormulario'] = ['Título:', 'Autoria:', 'Editora:', 'Caminho da imagem:', 'Gênero:', 'Descrição:', 'Ano de publicação:', 'Quantidade de páginas:', 'Faixa etária:', 'Caminho do PDF (opcional):'];
-                    $configInserir['camposTipo'] = ['text', 'text', 'text', 'text', 'select', 'textarea--opcional', 'number--opcional', 'number--opcional', 'number--opcional', 'text--opcional'];
+                    $configInserir['camposTipo'] = ['text', 'text', 'text', 'file', 'select', 'textarea--opcional', 'number--opcional', 'number--opcional', 'number--opcional', 'file--opcional'];
                     $configInserir['camposDescricao'] = ['Digite o título', 'Digite a autoria', 'Digite a editora', 'Ex.: imagens-bd/capa.png', 'Selecione o gênero', 'Digite a descrição', 'Ano de publicação', 'Quantidade de páginas', 'Faixa etária', 'Caminho do PDF'];
 
                     $generosPorTitulo = [];
