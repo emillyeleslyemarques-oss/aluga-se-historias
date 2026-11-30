@@ -86,10 +86,18 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                 ?>
 
                 <?php if ($campoTipo === "select" && isset($configEditar['valoresSelecao'][$indiceSelecao])): ?>
-                    <select class="form-select" name="<?= $campoBD ?>" id="<?= $campoBD ?>" <?= $campoArquivoObrigatorio ? "required" : "" ?>>
-                        <?php foreach ($configEditar['valoresSelecao'][$indiceSelecao] as $valor): ?>
-                            <option value="<?= $valor ?>" <?= ($dados[$campoBD] ?? null) === $valor ? "selected" : "" ?>>
-                                <?= ucfirst($valor) ?>
+                    <?php
+                        $opcoes = $configEditar['valoresSelecao'][$indiceSelecao];
+                        $opcoesAssociativas = array_keys($opcoes) !== range(0, count($opcoes) - 1);
+                    ?>
+                    <select class="form-select" name="<?= $campoBD ?>" id="<?= $campoBD ?>" <?= $campoObrigatorio ? "required" : "" ?>>
+                        <?php foreach ($opcoes as $valor => $rotulo): ?>
+                            <?php
+                                $valorOpcao = $opcoesAssociativas ? $valor : $rotulo;
+                                $valorSalvo = $opcoesAssociativas ? $rotulo : $valorOpcao;
+                            ?>
+                            <option value="<?= htmlspecialchars((string) $valorOpcao, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" <?= (string) ($dados[$campoBD] ?? '') === (string) $valorSalvo ? "selected" : "" ?>>
+                                <?= htmlspecialchars(ucfirst((string) $valorOpcao), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
                             </option>
                         <?php endforeach; ?>
                     </select>

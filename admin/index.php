@@ -80,7 +80,7 @@
 
                     $generosPorTitulo = [];
                     foreach (buscarGeneros($conexao) as $genero) {
-                        $tituloGenero = filter_var($genero['titulo'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+                        $tituloGenero = (string) $genero['titulo'];
                         $generosPorTitulo[$tituloGenero] = (int) $genero['id'];
                     }
                     $configInserir['valoresSelecao'] = [array_keys($generosPorTitulo)];
@@ -100,6 +100,35 @@
                     $componente = '/includes/inserir.php';
                     break;
                 case 'editar':
+                    $configEditar['camposBD'] = ['titulo', 'autoria', 'editora', 'caminhoImagem', 'genero_id', 'descricao', 'anoPublicacao', 'quantPaginas', 'faixaEtaria', 'caminhoPdf'];
+                    $configEditar['camposFormulario'] = ['Título:', 'Autoria:', 'Editora:', 'Imagem da capa:', 'Gênero:', 'Descrição:', 'Ano de publicação:', 'Quantidade de páginas:', 'Faixa etária:', 'PDF (opcional):'];
+                    $configEditar['camposTipo'] = ['text', 'text', 'text', 'file', 'select', 'textarea--opcional', 'number--opcional', 'number--opcional', 'number--opcional', 'file--opcional'];
+                    $configEditar['camposDescricao'] = ['Digite o título', 'Digite a autoria', 'Digite a editora', 'Selecione uma nova imagem para substituir', 'Selecione o gênero', 'Digite a descrição', 'Ano de publicação', 'Quantidade de páginas', 'Faixa etária', 'Selecione um novo PDF para substituir'];
+
+                    $generosPorTitulo = [];
+                    foreach (buscarGeneros($conexao) as $genero) {
+                        $tituloGenero = filter_var($genero['titulo'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+                        $generosPorTitulo[$tituloGenero] = (int) $genero['id'];
+                    }
+                    $configEditar['valoresSelecao'] = [$generosPorTitulo];
+
+                    $configEditar['funcaoEditar'] = function (int $id, ...$campos) use ($conexao, $generosPorTitulo): void {
+                        $campos[4] = $generosPorTitulo[$campos[4]] ?? throw new InvalidArgumentException('Selecione um gênero válido.');
+                        foreach ([5, 9] as $indice) {
+                            $campos[$indice] = $campos[$indice] === '' ? null : $campos[$indice];
+                        }
+                        foreach ([6, 7, 8] as $indice) {
+                            $campos[$indice] = $campos[$indice] === '' ? null : (int) $campos[$indice];
+                        }
+
+                        atualizarLivro($conexao, $id, ...$campos);
+                    };
+
+                    $configEditar['funcaoObterId'] = function (int $id) use ($conexao): array {
+                        return buscarLivroPorId($conexao, $id);
+                    };
+
+                    $componente = '/includes/editar.php';
                     break;
                 case 'deletar':
                     break;

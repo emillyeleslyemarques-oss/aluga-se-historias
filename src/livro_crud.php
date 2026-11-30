@@ -36,6 +36,48 @@ function inserirLivro(
     $consulta->execute();
 }
 
+function atualizarLivro(
+    PDO $conexao,
+    int $id,
+    string $titulo,
+    string $autoria,
+    string $editora,
+    string $caminhoImagem,
+    int $generoId,
+    ?string $descricao = null,
+    ?int $anoPublicacao = null,
+    ?int $quantPaginas = null,
+    ?int $faixaEtaria = null,
+    ?string $caminhoPdf = null
+): void {
+    $query = "UPDATE livros SET
+                  titulo = :titulo,
+                  descricao = :descricao,
+                  anoPublicacao = :anoPublicacao,
+                  autoria = :autoria,
+                  editora = :editora,
+                  quantPaginas = :quantPaginas,
+                  faixaEtaria = :faixaEtaria,
+                  caminhoPdf = :caminhoPdf,
+                  caminhoImagem = :caminhoImagem,
+                  genero_id = :generoId
+              WHERE id = :id";
+
+    $consulta = $conexao->prepare($query);
+    $consulta->bindValue(':titulo', $titulo);
+    $consulta->bindValue(':descricao', $descricao);
+    $consulta->bindValue(':anoPublicacao', $anoPublicacao);
+    $consulta->bindValue(':autoria', $autoria);
+    $consulta->bindValue(':editora', $editora);
+    $consulta->bindValue(':quantPaginas', $quantPaginas);
+    $consulta->bindValue(':faixaEtaria', $faixaEtaria);
+    $consulta->bindValue(':caminhoPdf', $caminhoPdf);
+    $consulta->bindValue(':caminhoImagem', $caminhoImagem);
+    $consulta->bindValue(':generoId', $generoId);
+    $consulta->bindValue(':id', $id);
+    $consulta->execute();
+}
+
 // Função para buscar um livro pelo ID
 function buscarLivros(PDO $conexao): array {
 
