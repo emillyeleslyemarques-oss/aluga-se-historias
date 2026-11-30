@@ -16,6 +16,34 @@ $configEditar = $configEditar ?? [
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $dados = $configEditar['funcaoObterId']($id);
 $camposPreenchidos = array_intersect(array_values($configEditar['camposBD']), array_keys($dados));
+
+if ($_SERVER['REQUEST_METHOD'] === "POST") {
+    $indiceSelecao = 0;
+    foreach ($configEditar['camposBD'] as $indice => $campoBD) {
+        $valorCampo = filter_input(INPUT_POST, $campoBD, FILTER_UNSAFE_RAW);
+        if (!is_string($valorCampo) && empty($valorCampo)) {
+            throw new UnexpectedValueException("O campo '{$campoBD}' não foi enviado corretamente.");
+        }
+
+        if ($configEditar['camposTipo'][$indice] === 'password') {
+            $campo = password_hash($valorCampo, PASSWORD_DEFAULT);
+        }
+        else {
+            $campo = filter_var($valorCampo, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        }
+
+        array_push($campos, $campo);
+    }
+
+    if (!is_callable($configEditar['funcaoEditar'])) {
+        throw new LogicException('A função de inserção não foi configurada corretamente.');
+    }
+
+    $configEditar['funcaoEditar']($id, ...$campos);
+    header("location:../admin/index.php?area=$area");
+    exit;
+}
+
 ?>
 
 <div class="w-100 bg-light p-3 rounded shadow-sm">
@@ -57,7 +85,7 @@ $camposPreenchidos = array_intersect(array_values($configEditar['camposBD']), ar
                         class="form-control bg-white" id="<?= $campoBD ?>" name="<?= $campoBD ?>"
                         placeholder="<?= $configEditar['camposDescricao'][$indice]?>"
                         <?= $campoObrigatorio ? "required" : "" ?>
-                        <?= in_array($campoBD, $camposPreenchidos) ? "value=$dados[$campoBD]" : "" ?>
+                        <?= in_array($campoBD, $camposPreenchidos, true) ? 'value="' . htmlspecialchars((string) $dados[$campoBD], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"' : '' ?>
                     >
                 <?php endif; ?>
             </div>
