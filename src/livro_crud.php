@@ -12,7 +12,7 @@ function buscarLivros(PDO $conexao): array {
 
     $consulta = $conexao->query($query);
 
-    return $consulta->fetchAll(PDO::FETCH_ASSOC);
+    return $consulta->fetchAll();
 }
 
 

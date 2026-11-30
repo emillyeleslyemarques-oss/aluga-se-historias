@@ -2,6 +2,7 @@
 <html lang="pt-br" class="h-100">
 <?php
     require_once __DIR__ . "/../src/usuario_crud.php";
+    require_once __DIR__ . "/../src/livro_crud.php";
     require_once __DIR__ . "/../src/genero_crud.php";
     require_once __DIR__ . "/../conexao.php";
     require_once __DIR__ . "/links.php";
@@ -12,7 +13,10 @@
     $componente = null;
     $area = filter_input(INPUT_GET, 'area', FILTER_SANITIZE_URL) ?? "";
     $metodo = filter_input(INPUT_GET, 'metodo', FILTER_SANITIZE_URL) ?? "";
-    
+    $configInserir = [];
+    $configEditar = [];
+    $configDeletar = [];
+    $configVisualizar = [];
 
     switch ($area) {
         case "usuarios":
@@ -75,6 +79,16 @@
                 case 'deletar':
                     break;
                 default:
+                    $configVisualizar['colunasTabela'] = ['Operações', 'Título', 'Descrição', 'Autoria', "Editora", 'Gênero'];
+                    $configVisualizar['colunas'] = ['_operacoes', 'titulo', "descricao", "autoria", "editora", "nome_genero"];
+                    $configVisualizar['linhas'] = buscarLivros($conexao);
+                    foreach ($configVisualizar['linhas'] as $indice => $linha) {
+                        if (empty($linha['descricao'])) continue;
+                        $textoCurto = substr($linha['descricao'], 0, 44);
+                        $configVisualizar['linhas'][$indice]['descricao'] = $textoCurto . "...";
+                    }
+
+                    $componente = '/includes/visualizar.php';
                     break;
             }
             break;

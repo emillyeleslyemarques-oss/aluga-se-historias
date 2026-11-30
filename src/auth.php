@@ -48,6 +48,6 @@ function logout(): void
 {
     iniciarSessao();
     encerrarSessao();
-    header("location:../login.php?logout");
+    header("location:../login.php");
     exit;
 }
