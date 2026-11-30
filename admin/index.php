@@ -49,6 +49,8 @@
                     $componente = '/includes/editar.php';
                     break;
                 case 'deletar':
+                    $configDeletar['funcaoDeletar'] = function (int $id) use ($conexao): void { excluirConta($conexao, $id);};
+                    $componente = '/includes/deletar.php'; 
                     break;
                 default:
                     $configVisualizar['colunasTabela'] = ['Operações', 'Nome','E-mail', 'Tipo'];

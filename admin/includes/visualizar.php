@@ -11,7 +11,7 @@ $configVisualizar = $configVisualizar ?? [
 ?>
 
 <div class="table-responsive p-3 rounded bg-light shadow-sm">
-    <h2 class="mt-1 fs-2 fw-bolder text-secondary">Tabela de <?= $nomeArea ?></h2>
+    <h2 class="mt-2 fs-2 fw-bolder text-secondary">Tabela de <?= $nomeArea ?></h2>
     <hr>
     <table class="table table-borderless table-light table-hover table-striped">
         <thead>
@@ -26,7 +26,7 @@ $configVisualizar = $configVisualizar ?? [
                 <tr>
                     <?php foreach ($configVisualizar['colunas'] as $coluna): ?>
                         <?php if ($coluna === "_operacoes"): ?>
-                            <td>
+                            <td class="d-flex flex-row flex-wrap gap-2">
                                 <a class="btn btn-primary" href="/admin/index.php?area=<?= $area ?>&metodo=editar&id=<?= $linha['id'] ?>"><i class="bi bi-pencil"></i> Editar</a>
                                 <a class="btn btn-outline-secondary" href="/admin/index.php?area=<?= $area ?>&metodo=deletar&id=<?= $linha['id'] ?>"><i class="bi bi-trash"></i> Deletar</a>
                             </td>

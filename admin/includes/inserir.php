@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 ?>
 
 <div class="w-100 bg-light p-3 rounded shadow-sm">
-    <div class="d-flex flow-row justify-content-between align-items-center">
+    <div class="mt-2 d-flex flow-row justify-content-between align-items-center">
         <h2 class="m-0 fs-2 fw-bolder text-secondary">Inserir novo registro</h2>    
         <p class="m-0 badge p-2 bg-primary fw-bolder"><?= $nomeArea ?></p>
     </div>
@@ -84,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
-        <button type="submit" class="btn btn-secondary mt-2 w-100">Inserir novo registro</button>
+        <button type="submit" class="btn btn-primary mt-2 w-100">Inserir novo registro</button>
     </form>
+    <a href="/admin/index.php?area=usuarios" class="btn btn-outline-secondary mt-2 w-100">Voltar à tabela</a>
 </div>

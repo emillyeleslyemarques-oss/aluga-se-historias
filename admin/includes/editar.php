@@ -47,8 +47,8 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 ?>
 
 <div class="w-100 bg-light p-3 rounded shadow-sm">
-    <div class="d-flex flow-row justify-content-between align-items-center">
-        <h2 class="m-0 fs-2 fw-bolder text-secondary">Editar</h2>    
+    <div class="mt-2 d-flex flow-row justify-content-between align-items-center">
+        <h2 class="m-0 fs-2 fw-bolder text-secondary">Editar <span class="text-primary"><?= $dados[$configEditar['camposBD'][0]] ?></span></h2>    
         <p class="m-0 badge p-2 bg-primary fw-bolder"><?= $nomeArea ?></p>
     </div>
     <form class="mt-4" action="" method="post">
@@ -90,6 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
-        <button type="submit" class="btn btn-secondary mt-2 w-100">Atualizar informações</button>
+        <button type="submit" class="btn btn-primary mt-2 w-100">Atualizar informações</button>
     </form>
+    <a href="/admin/index.php?area=<?= $area ?>" class="btn btn-outline-secondary mt-2 w-100">Voltar à tabela</a>
 </div>
