@@ -37,17 +37,28 @@ function buscarUsuarios(PDO $conexao): array {
     return $consulta->fetchAll();
 }
 
+function buscarUsuarioPorId(PDO $conexao, int $id) : array {
+    $query = "SELECT nomeCompleto, email, dataDeNascimento, tipoUsuario, sexo, telefone FROM usuarios WHERE id = :id";
+    $consulta = $conexao->prepare($query);
+    $consulta->bindValue(":id", $id);
+    $consulta->execute();
+    return $consulta->fetch();
+}
+
 
 // Função para atualizar uma conta
-function atualizarConta(PDO $conexao, int $id, string $nome, string $email, string $senha, string $dataDeNascimento): void {
+function atualizarConta(PDO $conexao, int $id, string $nome, string $email, string $senha, string $dataDeNascimento, string $tipoUsuario, string $sexo, ?string $telefone = null): void {
 
-    $query = "UPDATE usuarios SET nomeCompleto = :nome, email = :email, senha = :senha, dataDeNascimento = :dataDeNascimento WHERE id = :id";
+    $query = "UPDATE usuarios SET nomeCompleto = :nome, email = :email, senha = :senha, dataDeNascimento = :dataDeNascimento, tipoUsuario = :tipoUsuario, sexo = :sexo, telefone = :telefone WHERE id = :id";
 
     $consulta = $conexao->prepare($query);
     $consulta->bindValue(':nome', $nome);
     $consulta->bindValue(':email', $email);
     $consulta->bindValue(':senha', $senha);
     $consulta->bindValue(':dataDeNascimento', $dataDeNascimento);
+    $consulta->bindValue(':tipoUsuario', $tipoUsuario);
+    $consulta->bindValue(':sexo', $sexo);
+    $consulta->bindValue(':telefone', $telefone);
     $consulta->bindValue(':id', $id);
     $consulta->execute();
 }

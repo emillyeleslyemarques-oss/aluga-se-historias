@@ -48,3 +48,4 @@ function deletarConteudoMain() {
         setTimeout(function (){elemento.remove()}, 500);
     }
 }
+

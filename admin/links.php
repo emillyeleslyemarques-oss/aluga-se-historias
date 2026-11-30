@@ -13,5 +13,6 @@ $linksJS = [[
         "integrity" => "sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu", 
         "crossorigin" => "anonymous"
     ],
-    "/../assets/js/admin.js"
+    "/../assets/js/admin.js",
+    "/../assets/js/script.js"
 ];

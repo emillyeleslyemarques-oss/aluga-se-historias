@@ -22,7 +22,7 @@
                     $configInserir['camposTipo'] = ['text', 'email', 'password', 'date', 'select', 'select', 'tel--opcional'];
                     $configInserir['valoresSelecao'] = [['admin', 'editor', 'cliente'], ['masculino', 'feminino']];
                     $configInserir['camposDescricao'] = ['Digite o nome completo', 'Digite o e-mail', 'Digite a senha', '', 'Selecione o nível de acesso', 'Selecione o sexo do usuário', 'Digite o telefone'];
-
+                    
                     $configInserir['funcaoInserir'] = function (...$campos) use ($conexao): void {
                         $campos[6] = $campos[6] === '' ? null : $campos[6];
                         cadastrarUsuario($conexao, ...$campos);
@@ -30,7 +30,23 @@
 
                     $componente = '/includes/inserir.php';
                     break;
-                case 'editor':
+                case 'editar':
+                    $configEditar['camposBD'] = ['nomeCompleto', 'email', 'senha', 'dataDeNascimento', 'tipoUsuario', 'sexo', 'telefone'];
+                    $configEditar['camposFormulario'] = ['Nome Completo:', 'E-mail:', 'Senha:', 'Data de Nascimento:', 'Tipo de Usuário:', 'Sexo:', 'Telefone (opcional):'];
+                    $configEditar['camposTipo'] = ['text', 'email', 'password', 'date', 'select', 'select', 'tel--opcional'];
+                    $configEditar['valoresSelecao'] = [['admin', 'editor', 'cliente'], ['masculino', 'feminino']];
+                    $configEditar['camposDescricao'] = ['Digite o nome completo', 'Digite o e-mail', 'Digite a senha', '', 'Selecione o nível de acesso', 'Selecione o sexo do usuário', 'Digite o telefone'];
+
+                    $configEditar['funcaoEditar'] = function (int $id, ...$campos) use ($conexao): void {
+                        $campos[6] = $campos[6] === '' ? null : $campos[6];
+                        atualizarConta($conexao, $id, ...$campos);
+                    };
+
+                    $configEditar['funcaoObterId'] = function (int $id) use ($conexao): array {
+                        return buscarUsuarioPorId($conexao, $id);  
+                    };
+
+                    $componente = '/includes/editar.php';
                     break;
                 case 'deletar':
                     break;
