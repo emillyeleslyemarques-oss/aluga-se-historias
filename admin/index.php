@@ -73,6 +73,9 @@
             $nomeArea = "Livros";
             switch ($metodo) {
                 case 'inserir':
+                    $configInserir['camposBD'] = ['titulo', 'descricao', 'anoPublicacao', 'autoria', 'editora', 'quantPaginas', 'faixaEtaria', 'caminhoPdf', 'caminhoImagem', 'genero_id'];
+                    $configInserir['camposFormulario'] = ['Titulo:', 'Descrição:', "Ano de Publicação:", 'Autoria:', 'Editora:', 'Quantidade de Páginas:', 'Faixa Etária:', "Caminho do PDF:", "Caminho da Imagem:", "Gênero:"];
+                    $configInserir['camposTipo'] = ['text', 'textarea', 'date', 'text', 'text', 'number--opcional', 'select', 'file', 'file', 'select'];
                     break;
                 case 'editar':
                     break;

@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         <h2 class="m-0 fs-2 fw-bolder text-secondary">Editar <span class="text-primary"><?= $dados[$configEditar['camposBD'][0]] ?></span></h2>    
         <p class="m-0 badge p-2 bg-primary fw-bolder"><?= $nomeArea ?></p>
     </div>
-    <form class="mt-4" action="" method="post">
+    <form class="mt-4" action="" method="post" enctype="multipart/form-data">
         <?php $indiceSelecao = 0; ?>
         <?php foreach ($configEditar['camposBD'] as $indice => $campoBD): ?>
             <div class="mb-3">
