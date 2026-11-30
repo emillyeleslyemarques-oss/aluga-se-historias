@@ -3,6 +3,8 @@ $nomeArea = $nomeArea ?? null;
 $area = $area ?? "";
 $campos = [];
 
+require_once __DIR__ . '/salvarArquivo.php';
+
 $configInserir = $configInserir ?? [
     "camposBD" => [],
     "camposFormulario" => [],
@@ -15,12 +17,21 @@ $configInserir = $configInserir ?? [
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $indiceSelecao = 0;
     foreach ($configInserir['camposBD'] as $indice => $campoBD) {
+        $campoTipo = $configInserir['camposTipo'][$indice];
+        $campoObrigatorio = strpos($campoTipo, "--opcional") === false;
+        $campoTipo = str_replace('--opcional', '', $campoTipo);
+
+        if ($campoTipo === 'file') {
+            $campos[] = salvarArquivo($campoBD, !$campoObrigatorio);
+            continue;
+        }
+
         $valorCampo = filter_input(INPUT_POST, $campoBD, FILTER_UNSAFE_RAW);
         if (!is_string($valorCampo) && empty($valorCampo)) {
             throw new UnexpectedValueException("O campo '{$campoBD}' não foi enviado corretamente.");
         }
 
-        if ($configInserir['camposTipo'][$indice] === 'password') {
+        if ($campoTipo === 'password') {
             $campo = password_hash($valorCampo, PASSWORD_DEFAULT);
         }
         else {

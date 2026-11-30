@@ -108,7 +108,7 @@
                     </h3>
 
                     <p>
-                        <?= htmlspecialchars(mb_substr($livro['descricao'], 0, 20)) ?>...
+                        <?= is_string($livro['descricao']) ? htmlspecialchars(mb_substr($livro['descricao'], 0, 20)) . "..." : "" ?>
                     </p>
 
                     <a href="livro.php?id=<?= $livro['id'] ?>">

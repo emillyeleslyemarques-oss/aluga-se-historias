@@ -3,6 +3,8 @@ $nomeArea = $nomeArea ?? null;
 $area = $area ?? "";
 $campos = [];
 
+require_once __DIR__ . '/salvarArquivo.php';
+
 $configEditar = $configEditar ?? [
     "camposBD" => [],
     "camposFormulario" => [],
@@ -20,12 +22,23 @@ $camposPreenchidos = array_intersect(array_values($configEditar['camposBD']), ar
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $indiceSelecao = 0;
     foreach ($configEditar['camposBD'] as $indice => $campoBD) {
+        $campoTipo = $configEditar['camposTipo'][$indice];
+        $campoObrigatorio = strpos($campoTipo, "--opcional") === false;
+        $campoTipo = str_replace('--opcional', '', $campoTipo);
+
+        if ($campoTipo === 'file') {
+            $arquivoAtual = $dados[$campoBD] ?? null;
+            $arquivoNovo = salvarArquivo($campoBD, !$campoObrigatorio || !empty($arquivoAtual));
+            $campos[] = $arquivoNovo ?? $arquivoAtual;
+            continue;
+        }
+
         $valorCampo = filter_input(INPUT_POST, $campoBD, FILTER_UNSAFE_RAW);
         if (!is_string($valorCampo) && empty($valorCampo)) {
             throw new UnexpectedValueException("O campo '{$campoBD}' não foi enviado corretamente.");
         }
 
-        if ($configEditar['camposTipo'][$indice] === 'password') {
+        if ($campoTipo === 'password') {
             $campo = password_hash($valorCampo, PASSWORD_DEFAULT);
         }
         else {
@@ -36,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     }
 
     if (!is_callable($configEditar['funcaoEditar'])) {
-        throw new LogicException('A função de inserção não foi configurada corretamente.');
+        throw new LogicException('A função de edição não foi configurada corretamente.');
     }
 
     $configEditar['funcaoEditar']($id, ...$campos);
@@ -68,10 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                         $campoTipo = str_replace('--opcional', "", $campoTipo);
                         $campoObrigatorio = false;
                     }
+                    $arquivoAtual = $dados[$campoBD] ?? null;
+                    $campoArquivoObrigatorio = $campoObrigatorio && ($campoTipo !== 'file' || empty($arquivoAtual));
                 ?>
 
                 <?php if ($campoTipo === "select" && isset($configEditar['valoresSelecao'][$indiceSelecao])): ?>
-                    <select class="form-select" name="<?= $campoBD ?>" id="<?= $campoBD ?>" <?= $campoObrigatorio ? "required" : "" ?>>
+                    <select class="form-select" name="<?= $campoBD ?>" id="<?= $campoBD ?>" <?= $campoArquivoObrigatorio ? "required" : "" ?>>
                         <?php foreach ($configEditar['valoresSelecao'][$indiceSelecao] as $valor): ?>
                             <option value="<?= $valor ?>" <?= ($dados[$campoBD] ?? null) === $valor ? "selected" : "" ?>>
                                 <?= ucfirst($valor) ?>
@@ -86,9 +101,12 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                         type="<?= $campoTipo ?>"
                         class="form-control bg-white" id="<?= $campoBD ?>" name="<?= $campoBD ?>"
                         placeholder="<?= $configEditar['camposDescricao'][$indice]?>"
-                        <?= $campoObrigatorio ? "required" : "" ?>
-                        <?= in_array($campoBD, $camposPreenchidos, true) ? 'value="' . htmlspecialchars((string) $dados[$campoBD], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"' : '' ?>
+                        <?= $campoArquivoObrigatorio ? "required" : "" ?>
+                        <?= $campoTipo !== 'file' && in_array($campoBD, $camposPreenchidos, true) ? 'value="' . htmlspecialchars((string) $dados[$campoBD], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"' : '' ?>
                     >
+                    <?php if ($campoTipo === 'file' && !empty($arquivoAtual)): ?>
+                        <small class="form-text text-muted">Arquivo atual: <?= htmlspecialchars((string) $arquivoAtual, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></small>
+                    <?php endif; ?>
                 <?php endif; ?>
             </div>
         <?php endforeach; ?>
