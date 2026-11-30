@@ -73,9 +73,14 @@
             $nomeArea = "Livros";
             switch ($metodo) {
                 case 'inserir':
-                    $configInserir['camposBD'] = ['titulo', 'descricao', 'anoPublicacao', 'autoria', 'editora', 'quantPaginas', 'faixaEtaria', 'caminhoPdf', 'caminhoImagem', 'genero_id'];
-                    $configInserir['camposFormulario'] = ['Titulo:', 'Descrição:', "Ano de Publicação:", 'Autoria:', 'Editora:', 'Quantidade de Páginas:', 'Faixa Etária:', "Caminho do PDF:", "Caminho da Imagem:", "Gênero:"];
-                    $configInserir['camposTipo'] = ['text', 'textarea', 'date', 'text', 'text', 'number--opcional', 'select', 'file', 'file', 'select'];
+                    $configInserir['camposBD'] = ['titulo', 'autoria', 'editora', 'caminhoImagem', 'genero_id', 'descricao', 'anoPublicacao', 'quantPaginas', 'faixaEtaria', 'caminhoPdf'];
+                    $configInserir['camposFormulario'] = ['Título:', 'Autoria:', 'Editora:', 'Caminho da imagem:', 'Gênero:', 'Descrição:', 'Ano de publicação:', 'Quantidade de páginas:', 'Faixa etária:', 'Caminho do PDF (opcional):'];
+                    $configInserir['camposTipo'] = ['text', 'text', 'text', 'text', 'select', 'textarea--opcional', 'number--opcional', 'number--opcional', 'number--opcional', 'text--opcional'];
+                    $configInserir['camposDescricao'] = ['Digite o título', 'Digite a autoria', 'Digite a editora', 'Ex.: imagens-bd/capa.png', 'Selecione o gênero', 'Digite a descrição', 'Ano de publicação', 'Quantidade de páginas', 'Faixa etária', 'Caminho do PDF'];
+
+                    
+
+                    $componente = '/includes/inserir.php';
                     break;
                 case 'editar':
                     break;
