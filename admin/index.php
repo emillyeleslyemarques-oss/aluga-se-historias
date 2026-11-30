@@ -131,6 +131,11 @@
                     $componente = '/includes/editar.php';
                     break;
                 case 'deletar':
+                    $configDeletar['funcaoDeletar'] = function (int $id) use ($conexao): void { 
+                        deletarLivro($conexao, $id);
+                    };
+                    $componente = '/includes/deletar.php'; 
+                    break;
                     break;
                 default:
                     $configVisualizar['colunasTabela'] = ['Operações', 'Título', 'Descrição', 'Autoria', "Editora", 'Gênero'];

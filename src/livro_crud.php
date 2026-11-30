@@ -147,3 +147,10 @@ function filtrarLivros(PDO $conexao, string $busca, string $categoria, string $i
 
     return $consulta->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function deletarLivro(PDO $conexao, int $id): void {
+    $query = "DELETE FROM livros WHERE id = :id";
+    $consulta = $conexao->prepare($query);
+    $consulta->bindValue(':id', $id);
+    $consulta->execute();
+}
