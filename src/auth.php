@@ -1,6 +1,6 @@
 <?php
 
-function iniciarSessao(): void
+function iniciarSessao (): void
 {
     // Se o status da sessão NÃO FOR ativa (ou, se a sessão está inativa)
     if(session_status() !== PHP_SESSION_ACTIVE){
@@ -9,14 +9,14 @@ function iniciarSessao(): void
     }
 }
 
-function encerrarSessao(): void
+function encerrarSessao (): void
 {
     $_SESSION = []; // limpar os dados do usuário armazenados na sessão
     session_destroy(); // destrói/remove quaisquer dados da sessão no navegador
 }
 
 
-function exigirLogin(): void
+function exigirLogin (): void
 {
     iniciarSessao();
 
@@ -32,7 +32,7 @@ function exigirLogin(): void
     }
 }
 
-function login(int $id, string $nome, string $email, ?string $telefone, string $tipo): void
+function login (int $id, string $nome, string $email, ?string $telefone, string $tipo): void
 {
     iniciarSessao();
 
