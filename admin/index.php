@@ -63,7 +63,6 @@
     
     <main id="conteudo" class="admin-content container d-flex flex-column gap-3 px-4 py-4 bg-transparent">
         <?php if (isset($componente)) include __DIR__ . $componente; else echo ''; ?>
-        <?php include __DIR__ . "/includes/modal.php" ?> 
     </main>
 
     <?php include_once __DIR__ . "/../includes/scripts.php"; ?>
