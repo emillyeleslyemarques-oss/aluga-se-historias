@@ -1,0 +1,76 @@
+{
+  "usuarios": {
+    "inserir": {
+      "configInserir": {
+        "camposBD": ["nomeCompleto", "email", "senha", "dataDeNascimento", "tipoUsuario", "sexo", "telefone"],
+        "camposFormulario": ["Nome Completo:", "E-mail:", "Senha:", "Data de Nascimento:", "Tipo de Usuário:", "Sexo:", "Telefone (opcional):"],
+        "camposTipo": ["text", "email", "password", "date", "select", "select", "tel--opcional"],
+        "valoresSelecao": [["admin", "editor", "cliente"], ["masculino", "feminino"]],
+        "camposDescricao": ["Digite o nome completo", "Digite o e-mail", "Digite a senha", "", "Selecione o nível de acesso", "Selecione o sexo do usuário", "Digite o telefone"]
+      }
+    },
+    "editar": {
+      "configEditar": {
+        "camposBD": ["nomeCompleto", "email", "senha", "dataDeNascimento", "tipoUsuario", "sexo", "telefone"],
+        "camposFormulario": ["Nome Completo:", "E-mail:", "Senha:", "Data de Nascimento:", "Tipo de Usuário:", "Sexo:", "Telefone (opcional):"],
+        "camposTipo": ["text", "email", "password", "date", "select", "select", "tel--opcional"],
+        "valoresSelecao": [["admin", "editor", "cliente"], ["masculino", "feminino"]],
+        "camposDescricao": ["Digite o nome completo", "Digite o e-mail", "Digite a senha", "", "Selecione o nível de acesso", "Selecione o sexo do usuário", "Digite o telefone"]
+      }
+    },
+    "visualizar": {
+      "configVisualizar": {
+        "colunasTabela": ["Operações", "Nome", "E-mail", "Tipo"],
+        "colunas": ["_operacoes", "nomeCompleto", "email", "tipoUsuario"]
+      }
+    }
+  },
+  "livros": {
+    "inserir": {
+      "configInserir": {
+        "camposBD": ["titulo", "autoria", "editora", "caminhoImagem", "genero_id", "descricao", "anoPublicacao", "quantPaginas", "faixaEtaria", "caminhoPdf"],
+        "camposFormulario": ["Título:", "Autoria:", "Editora:", "Imagem da capa:", "Gênero:", "Descrição:", "Ano de publicação:", "Quantidade de páginas:", "Faixa etária:", "PDF (opcional):"],
+        "camposTipo": ["text", "text", "text", "file", "select", "textarea--opcional", "number--opcional", "number--opcional", "number--opcional", "file--opcional"],
+        "camposDescricao": ["Digite o título", "Digite a autoria", "Digite a editora", "Ex.: imagens-bd/capa.png", "Selecione o gênero", "Digite a descrição", "Ano de publicação", "Quantidade de páginas", "Faixa etária", "Caminho do PDF"]
+      }
+    },
+    "editar": {
+      "configEditar": {
+        "camposBD": ["titulo", "autoria", "editora", "caminhoImagem", "genero_id", "descricao", "anoPublicacao", "quantPaginas", "faixaEtaria", "caminhoPdf"],
+        "camposFormulario": ["Título:", "Autoria:", "Editora:", "Imagem da capa:", "Gênero:", "Descrição:", "Ano de publicação:", "Quantidade de páginas:", "Faixa etária:", "PDF (opcional):"],
+        "camposTipo": ["text", "text", "text", "file", "select", "textarea--opcional", "number--opcional", "number--opcional", "number--opcional", "file--opcional"],
+        "camposDescricao": ["Digite o título", "Digite a autoria", "Digite a editora", "Selecione uma nova imagem para substituir", "Selecione o gênero", "Digite a descrição", "Ano de publicação", "Quantidade de páginas", "Faixa etária", "Selecione um novo PDF para substituir"]
+      }
+    },
+    "visualizar": {
+      "configVisualizar": {
+        "colunasTabela": ["Operações", "Título", "Descrição", "Autoria", "Editora", "Gênero"],
+        "colunas": ["_operacoes", "titulo", "descricao", "autoria", "editora", "nome_genero"]
+      }
+    }
+  },
+  "generos": {
+    "inserir": {
+      "configInserir": {
+        "camposBD": ["titulo", "descricao"],
+        "camposFormulario": ["Título:", "Descrição:"],
+        "camposTipo": ["text", "textarea--opcional"],
+        "camposDescricao": ["Digite o gênero"]
+      }
+    },
+    "editar": {
+      "configEditar": {
+        "camposBD": ["titulo", "descricao"],
+        "camposFormulario": ["Título:", "Descrição:"],
+        "camposTipo": ["text", "textarea--opcional"],
+        "camposDescricao": ["Digite o gênero"]
+      }
+    },
+    "visualizar": {
+      "configVisualizar": {
+        "colunasTabela": ["Operações", "Título", "Descrição"],
+        "colunas": ["_operacoes", "titulo", "descricao"]
+      }
+    }
+  }
+}
