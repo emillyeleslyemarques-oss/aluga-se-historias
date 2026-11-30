@@ -69,5 +69,10 @@
 
         </section>
     </main>
+
+    <?php
+        $linksJS = ["/../assets/js/script.js"];
+        include_once __DIR__ . "/includes/scripts.php";
+    ?>
 </body>
 </html>

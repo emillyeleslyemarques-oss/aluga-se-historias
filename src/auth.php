@@ -32,7 +32,7 @@ function exigirLogin(): void
     }
 }
 
-function login(int $id, string $nome, string $email, string $telefone, string $tipo): void
+function login(int $id, string $nome, string $email, ?string $telefone, string $tipo): void
 {
     iniciarSessao();
 
