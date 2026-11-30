@@ -19,9 +19,15 @@
                 case 'inserir':
                     $configInserir['camposBD'] = ['nomeCompleto', 'email', 'senha', 'dataDeNascimento', 'tipoUsuario', 'sexo', 'telefone'];
                     $configInserir['camposFormulario'] = ['Nome Completo:', 'E-mail:', 'Senha:', 'Data de Nascimento:', 'Tipo de Usuário:', 'Sexo:', 'Telefone (opcional):'];
-                    $configInserir['camposTipo'] = ['text', 'email', 'password', 'date', 'select', 'select', 'tel'];
+                    $configInserir['camposTipo'] = ['text', 'email', 'password', 'date', 'select', 'select', 'tel--opcional'];
                     $configInserir['valoresSelecao'] = [['admin', 'editor', 'cliente'], ['masculino', 'feminino']];
                     $configInserir['camposDescricao'] = ['Digite o nome completo', 'Digite o e-mail', 'Digite a senha', '', 'Selecione o nível de acesso', 'Selecione o sexo do usuário', 'Digite o telefone'];
+
+                    $configInserir['funcaoInserir'] = function (...$campos) use ($conexao): void {
+                        $campos[6] = $campos[6] === '' ? null : $campos[6];
+                        cadastrarUsuario($conexao, ...$campos);
+                    };
+
                     $componente = '/includes/inserir.php';
                     break;
                 case 'editor':
@@ -56,7 +62,8 @@
     <?php include_once __DIR__ . "/includes/sidebar.php" ?>
     
     <main id="conteudo" class="admin-content container d-flex flex-column gap-3 px-4 py-4 bg-transparent">
-        <?php if (isset($componente)) include __DIR__ . $componente; else echo '' ?>
+        <?php if (isset($componente)) include __DIR__ . $componente; else echo ''; ?>
+        <?php include __DIR__ . "/includes/modal.php" ?> 
     </main>
 
     <?php include_once __DIR__ . "/../includes/scripts.php"; ?>

@@ -1,6 +1,7 @@
 <?php
 $nomeArea = $nomeArea ?? null;
 $area = $area ?? "";
+$campos = [];
 
 $configInserir = $configInserir ?? [
     "camposBD" => [],
@@ -12,7 +13,30 @@ $configInserir = $configInserir ?? [
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
-    
+    $indiceSelecao = 0;
+    foreach ($configInserir['camposBD'] as $indice => $campoBD) {
+        $valorCampo = filter_input(INPUT_POST, $campoBD, FILTER_UNSAFE_RAW);
+        if (!is_string($valorCampo) && empty($valorCampo)) {
+            throw new UnexpectedValueException("O campo '{$campoBD}' não foi enviado corretamente.");
+        }
+
+        if ($configInserir['camposTipo'][$indice] === 'password') {
+            $campo = password_hash($valorCampo, PASSWORD_DEFAULT);
+        }
+        else {
+            $campo = filter_var($valorCampo, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        }
+
+        array_push($campos, $campo);
+    }
+
+    if (!is_callable($configInserir['funcaoInserir'])) {
+        throw new LogicException('A função de inserção não foi configurada corretamente.');
+    }
+
+    $configInserir['funcaoInserir'](...$campos);
+    header("location:../admin/index.php?area=$area");
+    exit;
 }
 
 ?>
@@ -31,9 +55,18 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                     class="form-label fw-bolder text-secondary">
                     <?= $configInserir['camposFormulario'][$indice] ?>
                 </label>
-                <?php if ($configInserir['camposTipo'][$indice] === "select" && isset($configInserir['valoresSelecao'][$indiceSelecao])): ?>
-                    <select class="form-select" name="<?= $campoBD ?>" id="<?= $campoBD ?>">
-                        <option selected disabled><?= $configInserir['camposDescricao'][$indice] ?></option>
+
+                <?php 
+                    $campoObrigatorio = true;
+                    $campoTipo = $configInserir['camposTipo'][$indice];
+                    if (strpos($campoTipo, "--opcional") !== false) {
+                        $campoTipo = str_replace('--opcional', "", $campoTipo);
+                        $campoObrigatorio = false;
+                    }   
+                ?>
+
+                <?php if ($campoTipo === "select" && isset($configInserir['valoresSelecao'][$indiceSelecao])): ?>
+                    <select class="form-select" name="<?= $campoBD ?>" id="<?= $campoBD ?>" <?= $campoObrigatorio ? "required" : "" ?>>
                         <?php foreach ($configInserir['valoresSelecao'][$indiceSelecao] as $valor): ?>
                             <option value="<?= $valor ?>">
                                 <?= ucfirst($valor) ?>
@@ -43,9 +76,10 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                     <?php $indiceSelecao++; ?>
                 <?php else: ?>
                     <input
-                        type="<?= $configInserir['camposTipo'][$indice] ?>"
-                        class="form-control" id="<?= $campoBD ?>"
-                        placeholder="<?= $configInserir['camposDescricao'][$indice] ?>"
+                        type="<?= $campoTipo ?>"
+                        class="form-control bg-white" id="<?= $campoBD ?>" name="<?= $campoBD ?>"
+                        placeholder="<?= $configInserir['camposDescricao'][$indice]?>"
+                        <?= $campoObrigatorio ? "required" : "" ?>
                     >
                 <?php endif; ?>
             </div>

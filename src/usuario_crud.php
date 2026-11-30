@@ -1,10 +1,10 @@
 <?php
 
 // Função para cadastrar um usuário
-function cadastrarUsuario(PDO $conexao, string $nome, string $email, string $senha, string $dataDeNascimento, string $tipoUsuario, string $sexo): void {
+function cadastrarUsuario(PDO $conexao, string $nome, string $email, string $senha, string $dataDeNascimento, string $tipoUsuario, string $sexo, ?string $telefone = null): void {
 
-    $query = "INSERT INTO usuarios (nomeCompleto, email, senha, dataDeNascimento, tipoUsuario, sexo)
-    VALUES (:nome, :email, :senha, :dataDeNascimento, :tipoUsuario, :sexo)";
+    $query = "INSERT INTO usuarios (nomeCompleto, email, senha, dataDeNascimento, tipoUsuario, sexo, telefone)
+    VALUES (:nome, :email, :senha, :dataDeNascimento, :tipoUsuario, :sexo, :telefone)";
 
     $consulta = $conexao->prepare($query);
     $consulta->bindValue(':nome', $nome);
@@ -13,6 +13,8 @@ function cadastrarUsuario(PDO $conexao, string $nome, string $email, string $sen
     $consulta->bindValue(':dataDeNascimento', $dataDeNascimento);
     $consulta->bindValue(':tipoUsuario', $tipoUsuario);
     $consulta->bindValue(':sexo', $sexo);
+    $telefone = $telefone === '' ? null : $telefone;
+    $consulta->bindValue(':telefone', $telefone);
     $consulta->execute();
 }
 
