@@ -28,7 +28,9 @@ $configVisualizar = $configVisualizar ?? [
                         <?php if ($coluna === "_operacoes"): ?>
                             <td class="d-flex flex-row flex-wrap gap-2">
                                 <a class="btn btn-primary" href="/admin/index.php?area=<?= $area ?>&metodo=editar&id=<?= $linha['id'] ?>"><i class="bi bi-pencil"></i> Editar</a>
-                                <a class="btn btn-outline-secondary" href="/admin/index.php?area=<?= $area ?>&metodo=deletar&id=<?= $linha['id'] ?>"><i class="bi bi-trash"></i> Deletar</a>
+                                <?php if(count($configVisualizar['linhas']) > 1):  ?>
+                                    <a class="btn btn-outline-secondary" href="/admin/index.php?area=<?= $area ?>&  metodo=deletar&id=<?= $linha['id'] ?>"><i class="bi bi-trash"></i> Deletar</a>
+                                <?php endif; ?>
                             </td>
                             <?php continue; ?>
                         <?php endif; ?>
