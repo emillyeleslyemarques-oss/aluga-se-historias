@@ -10,6 +10,10 @@
     require_once __DIR__ . "/componentes.php";
 
     exigirLogin();
+    if ($_SESSION['tipoUsuario'] === 'cliente') {
+        header("location:../index.php");
+        exit;
+    }
 
     $tituloPagina = "Dashboard";
     $linkIcone =  "../assets/img/icone-dashboard.svg";
@@ -168,8 +172,6 @@
             $componente = '/includes/inicio.php'; 
             break;
     }
-
-
 
     include_once __DIR__ . "/../includes/cabeca.php"
 ?>

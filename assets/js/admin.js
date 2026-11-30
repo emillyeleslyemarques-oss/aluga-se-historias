@@ -20,27 +20,13 @@ for (let itemElemento of listaElementos) {
     });
 }
 
-let local = window.location.search;
-local = local.split('&')[0];
-local = local.replace('?area=', '');
+const areaAtual = new URLSearchParams(window.location.search).get('area') || 'inicio';
+const itemAreaAtual = Array.from(listaElementos).find((item) => {
+    const link = item.querySelector('a');
+    return link && link.getAttribute('href') === `/admin/index.php?area=${areaAtual}`;
+});
 
-switch (local) {
-    case 'usuarios':
-        listaElementos[1].click();
-        break;
-    case 'livros':
-        listaElementos[2].click();
-        break;
-    case 'generos':
-        listaElementos[3].click();
-        break;
-    case 'locacoes':
-        listaElementos[4].click();
-        break;
-    default: 
-        listaElementos[0].click();
-        break;
-}
+(itemAreaAtual || listaElementos[0]).click();
 
 function deletarConteudoMain() {
     for(let elemento of document.querySelector('main').children) {

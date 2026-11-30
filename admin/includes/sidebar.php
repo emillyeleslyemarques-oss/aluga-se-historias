@@ -11,12 +11,14 @@
           <span class="ms-2 fs-6">Início</span>
         </a>
       </li>
-      <li>
-        <a href="/admin/index.php?area=usuarios" class="nav-link text-secondary">
-          <i class="bi bi-people-fill fs-5"></i>
-          <span class="ms-2 fs-6">Usuários</span>
-        </a>
-      </li>
+      <?php if($_SESSION['tipoUsuario'] === "admin"): ?>
+        <li>
+          <a href="/admin/index.php?area=usuarios" class="nav-link text-secondary">
+            <i class="bi bi-people-fill fs-5"></i>
+            <span class="ms-2 fs-6">Usuários</span>
+          </a>
+        </li>
+      <?php endif; ?>
       <li>
         <a href="/admin/index.php?area=livros" class="nav-link text-secondary">
           <i class="bi bi-book fs-5"></i>
@@ -39,12 +41,12 @@
     <hr>
     <div class="dropdown">
       <a href="#" class="d-flex align-items-center link-dark text-decoration-none dropdown-toggle" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
-        <div class="d-flex justify-content-center align-items-center border border-1 border-primary rounded-circle fs-6 fw-normal text-primary" style="width: 36px; height:36px;">TC</div>
-        <strong class="ms-2 fw-normal">Thiago Cauã</strong>
+        <div class="d-flex justify-content-center align-items-center border border-1 border-primary rounded-circle fs-6 fw-normal text-primary" style="width: 36px; height:36px;"><i class="bi bi-person"></i></div>
+        <strong class="ms-2 fw-normal"><?= $_SESSION['nomeCompleto'] ?></strong>
       </a>
       <ul class="dropdown-menu text-small shadow" aria-labelledby="dropdownUser">
         <li><a class="dropdown-item" href="/index.php">Voltar ao começo</a></li>
-        <li><a class="dropdown-item" href="#">Sair</a></li>
+        <li><a class="dropdown-item" href="/admin/encerrar.php">Sair</a></li>
       </ul>
     </div>
 </article>
