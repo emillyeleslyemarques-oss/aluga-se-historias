@@ -40,6 +40,17 @@
 .filtros select,
 .filtros button,
 .formulario input:not([type="checkbox"]),
+.formulario select {
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid #DCD5CB;
+    border-radius: 8px;
+    padding: 0 13px;
+    background: #FFFEFC;
+    color: var(--marrom);
+    font: inherit;
+    font-size: 14px;
+}
 
 .filtros input:focus,
 .filtros select:focus,
