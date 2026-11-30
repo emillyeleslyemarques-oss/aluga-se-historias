@@ -1,3 +1,14 @@
+
+<?php
+
+$livro_id = '';
+
+if (isset($_GET['livro_id'])) {
+    $livro_id = $_GET['livro_id'];
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -15,6 +26,8 @@
             <p class="login-subtitulo">Entre na sua conta e continue sua leitura.</p>
 
             <form action="processamentos/autenticar.php" method="POST">
+
+                <input type="hidden" name="livro_id" value="<?= htmlspecialchars($livro_id) ?>">
 
                 <div class="campo-login">
                     <label for="email">E-mail</label>

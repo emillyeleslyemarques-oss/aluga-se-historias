@@ -1,6 +1,7 @@
 
 <?php
 
+session_start();
 include __DIR__ . '/includes/cabecalho.php';
 
 require_once __DIR__ . '/conexao.php';

@@ -1,4 +1,5 @@
 <?php 
+session_start();
 include __DIR__ . '/includes/cabecalho.php';
 require_once __DIR__ . '/src/genero_crud.php';
 require_once __DIR__ . '/conexao.php';
@@ -104,9 +105,19 @@ $generos = buscarGeneros($conexao);
                         <?= htmlspecialchars(mb_substr($livro['descricao'], 0, 20)) ?>...
                     </p>
 
+                    <?php if (isset($_SESSION["usuario"])): ?>
+
                     <a href="livro.php?id=<?= $livro['id'] ?>">
                         Ver detalhes →
                     </a>
+
+<?php else: ?>
+
+    <a href="login.php?livro_id=<?= $livro['id'] ?>">
+        Ver detalhes →
+    </a>
+
+<?php endif; ?>
 
                 </div>
 

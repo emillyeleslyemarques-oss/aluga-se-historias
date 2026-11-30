@@ -1,5 +1,6 @@
 
 <?php
+session_start();
 include __DIR__ . '/includes/cabecalho.php';
 
 require_once __DIR__ . '/conexao.php';
@@ -103,7 +104,7 @@ if ($busca != '' || $categoria != '') {
                             </p>
 
                             <a href="livro.php?id=<?= $livro['id'] ?>">
-                                Veja detalhes →
+                            Ver detalhes →
                             </a>
 
                         </div>
