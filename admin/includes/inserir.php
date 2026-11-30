@@ -74,6 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                         <?php endforeach; ?>
                     </select>
                     <?php $indiceSelecao++; ?>
+                <?php elseif ($campoTipo === "textarea"): ?>
+                    <textarea style="min-height: 200px;" class="form-control" name="<?= $campoBD ?>" id="<?= $campoBD ?>" <?= $campoObrigatorio ? "required" : "" ?>></textarea>
                 <?php else: ?>
                     <input
                         type="<?= $campoTipo ?>"
@@ -86,5 +88,5 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         <?php endforeach; ?>
         <button type="submit" class="btn btn-primary mt-2 w-100">Inserir novo registro</button>
     </form>
-    <a href="/admin/index.php?area=usuarios" class="btn btn-outline-secondary mt-2 w-100">Voltar à tabela</a>
+    <a href="/admin/index.php?area=<?= $area ?>" class="btn btn-outline-secondary mt-2 w-100">Voltar à tabela</a>
 </div>

@@ -79,6 +79,8 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                         <?php endforeach; ?>
                     </select>
                     <?php $indiceSelecao++; ?>
+                <?php elseif ($campoTipo === "textarea"): ?>
+                    <textarea style="min-height: 200px;" class="form-control" name="<?= $campoBD ?>" id="<?= $campoBD ?>" <?= $campoObrigatorio ? "required" : "" ?>><?= $dados[$campoBD] ?></textarea>
                 <?php else: ?>
                     <input
                         type="<?= $campoTipo ?>"

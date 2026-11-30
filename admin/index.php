@@ -2,6 +2,7 @@
 <html lang="pt-br" class="h-100">
 <?php
     require_once __DIR__ . "/../src/usuario_crud.php";
+    require_once __DIR__ . "/../src/genero_crud.php";
     require_once __DIR__ . "/../conexao.php";
     require_once __DIR__ . "/links.php";
 
@@ -11,6 +12,7 @@
     $componente = null;
     $area = filter_input(INPUT_GET, 'area', FILTER_SANITIZE_URL) ?? "";
     $metodo = filter_input(INPUT_GET, 'metodo', FILTER_SANITIZE_URL) ?? "";
+    
 
     switch ($area) {
         case "usuarios":
@@ -49,7 +51,9 @@
                     $componente = '/includes/editar.php';
                     break;
                 case 'deletar':
-                    $configDeletar['funcaoDeletar'] = function (int $id) use ($conexao): void { excluirConta($conexao, $id);};
+                    $configDeletar['funcaoDeletar'] = function (int $id) use ($conexao): void { 
+                        excluirConta($conexao, $id);
+                    };
                     $componente = '/includes/deletar.php'; 
                     break;
                 default:
@@ -62,8 +66,65 @@
             }
             break;
         case "livros":
+            $nomeArea = "Livros";
+            switch ($metodo) {
+                case 'inserir':
+                    break;
+                case 'editar':
+                    break;
+                case 'deletar':
+                    break;
+                default:
+                    break;
+            }
             break;
         case "generos":
+            $nomeArea = "Gêneros";
+            switch ($metodo) {
+                case 'inserir':
+                    $configInserir['camposBD'] = ['titulo', 'descricao'];
+                    $configInserir['camposFormulario'] = ['Título:', 'Descrição:'];
+                    $configInserir['camposTipo'] = ["text", 'textarea--opcional'];
+                    $configInserir['camposDescricao'] = ['Digite o gênero'];
+
+                    $configInserir['funcaoInserir'] = function (...$campos) use ($conexao): void {
+                        $campos[1] = $campos[1] === '' ? null : $campos[1];
+                        inserirGenero($conexao, ...$campos);
+                    };
+
+                    $componente = '/includes/inserir.php';
+                    break;
+                case 'editar':
+                    $configEditar['camposBD'] = ['titulo', 'descricao'];
+                    $configEditar['camposFormulario'] = ['Título:', 'Descrição:'];
+                    $configEditar['camposTipo'] = ["text", 'textarea--opcional'];
+                    $configEditar['camposDescricao'] = ['Digite o gênero'];
+
+                    $configEditar['funcaoEditar'] = function (int $id, ...$campos) use ($conexao): void {
+                        $campos[6] = $campos[6] === '' ? null : $campos[6];
+                        atualizarGenero($conexao, $id, ...$campos);
+                    };
+
+                    $configEditar['funcaoObterId'] = function (int $id) use ($conexao): array {
+                        return buscarGeneroPorId($conexao, $id);  
+                    };
+
+                    $componente = '/includes/editar.php';
+                    break;
+                case 'deletar':
+                    $configDeletar['funcaoDeletar'] = function (int $id) use ($conexao): void { 
+                        deletarGenero($conexao, $id);
+                    };
+                    $componente = '/includes/deletar.php'; 
+                    break;
+                default:
+                    $configVisualizar['colunasTabela'] = ['Operações', 'Título', 'Descrição'];
+                    $configVisualizar['colunas'] = ['_operacoes', 'titulo', 'descricao'];
+                    $configVisualizar['linhas'] = buscarGeneros($conexao);
+
+                    $componente = '/includes/visualizar.php';
+                    break;
+            }
             break;
         case "locacoes":
             break;

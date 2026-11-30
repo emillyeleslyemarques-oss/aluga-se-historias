@@ -16,15 +16,15 @@ $configVisualizar = $configVisualizar ?? [
     <table class="table table-borderless table-light table-hover table-striped">
         <thead>
             <tr>
-                <?php foreach ($configVisualizar["colunasTabela"] as $colunaTabela): ?>
+                <?php foreach ($configVisualizar["colunasTabela"] ?? [] as $colunaTabela): ?>
                     <th class="text-secondary"><?= htmlspecialchars($colunaTabela, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></th>
                 <?php endforeach; ?>
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($configVisualizar["linhas"] as $linha): ?>
+            <?php foreach ($configVisualizar["linhas"] ?? [] as $linha): ?>
                 <tr>
-                    <?php foreach ($configVisualizar['colunas'] as $coluna): ?>
+                    <?php foreach ($configVisualizar['colunas'] ?? [] as $coluna): ?>
                         <?php if ($coluna === "_operacoes"): ?>
                             <td class="d-flex flex-row flex-wrap gap-2">
                                 <a class="btn btn-primary" href="/admin/index.php?area=<?= $area ?>&metodo=editar&id=<?= $linha['id'] ?>"><i class="bi bi-pencil"></i> Editar</a>
@@ -50,6 +50,6 @@ $configVisualizar = $configVisualizar ?? [
     <?php if (isset($nomeArea)): ?>
         <p class="m-0 fs-6 fw-bolder text-secondary">
             <?= $nomeArea ?> 
-            <span class="rounded ms-1 px-2 py-1 fs-6 fw-light badge bg-primary text-white"><?= count($configVisualizar["linhas"]) ?></span></p>
+            <span class="rounded ms-1 px-2 py-1 fs-6 fw-light badge bg-primary text-white"><?= count($configVisualizar["linhas"] ?? []) ?></span></p>
     <?php endif; ?>
 </div>
