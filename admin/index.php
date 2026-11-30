@@ -4,9 +4,12 @@
     require_once __DIR__ . "/../src/usuario_crud.php";
     require_once __DIR__ . "/../src/livro_crud.php";
     require_once __DIR__ . "/../src/genero_crud.php";
+    require_once __DIR__ . "/../src/auth.php";
     require_once __DIR__ . "/../conexao.php";
     require_once __DIR__ . "/links.php";
     require_once __DIR__ . "/componentes.php";
+
+    exigirLogin();
 
     $tituloPagina = "Dashboard";
     $linkIcone =  "../assets/img/icone-dashboard.svg";
@@ -174,7 +177,17 @@
     <?php include_once __DIR__ . "/includes/sidebar.php" ?>
     
     <main id="conteudo" class="admin-content container d-flex flex-column gap-3 px-4 py-4 bg-transparent">
-        <?php if (isset($componente)) include __DIR__ . $componente; else echo ''; ?>
+        <?php
+            try {
+                if (isset($componente)) {
+                    include __DIR__ . $componente;
+                }
+            } catch (Throwable $erro) {
+                $tituloModal = 'Erro';
+                $textoModal = htmlspecialchars($erro->getMessage(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+                include __DIR__ . '/includes/modal.php';
+            }
+        ?>
     </main>
 
     <?php include_once __DIR__ . "/../includes/scripts.php"; ?>
