@@ -78,7 +78,24 @@
                     $configInserir['camposTipo'] = ['text', 'text', 'text', 'text', 'select', 'textarea--opcional', 'number--opcional', 'number--opcional', 'number--opcional', 'text--opcional'];
                     $configInserir['camposDescricao'] = ['Digite o título', 'Digite a autoria', 'Digite a editora', 'Ex.: imagens-bd/capa.png', 'Selecione o gênero', 'Digite a descrição', 'Ano de publicação', 'Quantidade de páginas', 'Faixa etária', 'Caminho do PDF'];
 
-                    
+                    $generosPorTitulo = [];
+                    foreach (buscarGeneros($conexao) as $genero) {
+                        $tituloGenero = filter_var($genero['titulo'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+                        $generosPorTitulo[$tituloGenero] = (int) $genero['id'];
+                    }
+                    $configInserir['valoresSelecao'] = [array_keys($generosPorTitulo)];
+
+                    $configInserir['funcaoInserir'] = function (...$campos) use ($conexao, $generosPorTitulo): void {
+                        $campos[4] = $generosPorTitulo[$campos[4]] ?? throw new InvalidArgumentException('Selecione um gênero válido.');
+                        foreach ([5, 9] as $indice) {
+                            $campos[$indice] = $campos[$indice] === '' ? null : $campos[$indice];
+                        }
+                        foreach ([6, 7, 8] as $indice) {
+                            $campos[$indice] = $campos[$indice] === '' ? null : (int) $campos[$indice];
+                        }
+
+                        inserirLivro($conexao, ...$campos);
+                    };
 
                     $componente = '/includes/inserir.php';
                     break;
