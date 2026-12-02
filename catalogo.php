@@ -1,3 +1,7 @@
+<?php
+    require_once __DIR__ . '/src/auth.php';
+    iniciarSessao();
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <?php
