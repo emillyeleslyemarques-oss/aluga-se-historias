@@ -1,5 +1,5 @@
 <?php
 require_once __DIR__ . "/../src/auth.php";
-encerrarSessao();
+logout();
 header("location:../index.php");
 exit;

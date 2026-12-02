@@ -54,7 +54,7 @@
                 </h1>
 
                 <p>
-                    <?= htmlspecialchars($livro['descricao'] ?? 'Informação não cadastrada.') ?>
+                    <?= htmlspecialchars($livro['descricao'] ?? 'Informação não cadastrada.', ENT_QUOTES, 'UTF-8') ?>
                 </p>
 
                 <div class="informacoes-extra">
@@ -73,11 +73,11 @@
                     </p>
                     <p>
                         <strong>Quantidade de Páginas:</strong>
-                        <?= htmlspecialchars(strval($livro['quantPaginas'])) ?>
+                        <?= htmlspecialchars(strval($livro['quantPaginas'])) ?? 'Não informado' ?>
                     </p>
                     <p>
                         <strong>Data de Publicação:</strong>
-                        <?= htmlspecialchars(strval($livro['anoPublicacao'])) ?>
+                        <?= htmlspecialchars(strval($livro['anoPublicacao'])) ?? 'Não informado' ?>
                     </p>
                 </div>
 
